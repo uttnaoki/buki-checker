@@ -1,140 +1,76 @@
-# buki-checker
+# buki-checker（ブキチェッカー）
 
-スプラトゥーン3 サーモンラン ブキチェッカー - モバイル向けアプリ
+スプラトゥーン3 サーモンランのランダム編成で支給されたブキを記録するモバイル向けWebアプリ。
 
-ランダム編成で支給されたブキを記録・管理できるツールです。
+## アプリの概要
 
-## 開発アプローチ
+サーモンランでは「ランダム」編成時にどのブキが支給されたかを記録し、全ブキコンプリートを目指すスクラッチカード風のトラッカー。
 
-このプロジェクトは**仕様駆動開発（Specification-Driven Development, SDD）**を採用しています。
+### 主な機能
 
-### 開発フロー
-1. 仕様書作成
-2. 型定義・スキーマ作成（Zod）
-3. テスト作成（Vitest）
-4. 実装
-5. テスト実行・検証
+- **ブキチェックリスト** - 全71種のブキをカテゴリ別に表示し、タップでチェック/解除
+- **スクラッチカード** - 9x9グリッドでブキのコンプリート状況をビジュアル表示
+- **進捗シェア** - チェック状態をBase64URLエンコードしてURLで共有
+- **名前設定** - シェア時に表示するプレイヤー名を設定
 
-詳細は [開発フローガイド](./docs/DEVELOPMENT_FLOW.md) を参照してください。
+### 画面構成
 
-## セットアップ
+| パス | 内容 |
+|------|------|
+| `/` | ブキ一覧（カテゴリ別チェックリスト） |
+| `/scratch` | 自分のスクラッチカード表示 |
+| `/share?p=...&name=...` | 共有用スクラッチカード表示 |
+| `/settings` | 名前設定・全チェッククリア |
 
-### 前提条件
-- Node.js 23.3.0（anyenv + nodenvで管理）
-- pnpm（パッケージマネージャー）
+## 技術スタック
 
-### インストール
-
-```bash
-# 依存パッケージのインストール
-pnpm install
-```
-
-### 開発サーバーの起動
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## 利用可能なコマンド
-
-```bash
-# 開発サーバー起動
-pnpm dev
-
-# 本番ビルド
-pnpm build
-
-# 本番サーバー起動
-pnpm start
-
-# Lint実行
-pnpm lint
-
-# テスト実行
-pnpm test
-
-# テスト（UIモード）
-pnpm test:ui
-
-# カバレッジ計測
-pnpm test:coverage
-```
+- **フレームワーク**: Next.js (App Router)
+- **言語**: TypeScript
+- **UI**: React, Tailwind CSS
+- **状態管理**: Zustand（persist middleware でlocalStorage永続化）
+- **バリデーション**: Zod
+- **テスト**: Vitest, Testing Library
+- **デプロイ**: Vercel
+- **パッケージ管理**: pnpm
 
 ## プロジェクト構造
 
 ```
-buki-checker/
-├── docs/                     # ドキュメント
-│   ├── specs/               # 機能仕様書
-│   ├── design/              # UI/UX仕様
-│   └── architecture/        # アーキテクチャ設計
-├── src/
-│   ├── schemas/             # Zodスキーマ定義
-│   ├── types/               # TypeScript型定義
-│   └── components/          # Reactコンポーネント
-├── app/                     # Next.js App Router
-└── vitest.config.ts         # Vitestの設定
+app/                          # Next.js App Router（ページ）
+src/
+├── components/               # UIコンポーネント
+│   ├── WeaponList.tsx        #   カテゴリ別ブキ一覧
+│   ├── WeaponItem.tsx        #   個別ブキアイテム（チェックボタン）
+│   ├── ScratchGrid.tsx       #   9x9スクラッチカードグリッド
+│   ├── ProgressBar.tsx       #   進捗バー
+│   └── BottomNav.tsx         #   ボトムナビゲーション
+├── data/weapons/             # ブキマスターデータ（カテゴリ別ファイル）
+├── stores/                   # Zustand ストア
+│   ├── weaponCheckStore.ts   #   ブキチェック状態（Base64URLエンコード対応）
+│   └── settingsStore.ts      #   ユーザー設定（名前など）
+├── schemas/                  # Zod バリデーションスキーマ
+├── types/                    # TypeScript 型定義
+└── utils/
+    └── progressEncoder.ts    # 進捗状態のURL用エンコード/デコード
 ```
 
-## 技術スタック
+## ブキデータの設計
 
-- **フレームワーク**: Next.js 16.1 (App Router)
-- **言語**: TypeScript 5.9
-- **UI**: React 19.2, Tailwind CSS 4.1
-- **バリデーション**: Zod 4.3
-- **テスト**: Vitest 3.2, Testing Library
-- **パッケージ管理**: pnpm 10.27
-- **Node管理**: anyenv + nodenv
+各ブキには `index`（数値ID）が割り当てられており、localStorage保存やURLエンコードに使用される。**indexは一度割り当てたら変更不可**（ユーザーデータの整合性を保つため）。
 
-## 開発ガイド
+### カテゴリ一覧
+シューター、ローラー、チャージャー、スロッシャー、スピナー、マニューバー、シェルター、ブラスター、フデ、ストリンガー、ワイパー、クマサン印
 
-### 新機能の追加手順
+## 開発
 
-1. **仕様書作成**
-   ```bash
-   cp docs/specs/TEMPLATE.md docs/specs/[機能名].md
-   ```
+```bash
+pnpm install    # 依存パッケージのインストール
+pnpm dev        # 開発サーバー起動（http://localhost:3000）
+pnpm build      # 本番ビルド
+pnpm test       # テスト実行
+pnpm lint       # Lint実行
+```
 
-2. **スキーマ作成**
-   - `src/schemas/[機能名].schema.ts` を作成
-   - Zodスキーマを定義
-
-3. **型定義作成**
-   - `src/types/[機能名].types.ts` を作成
-   - スキーマから型を推論
-
-4. **テスト作成**
-   - `src/schemas/__tests__/[機能名].schema.test.ts` を作成
-   - テストケースを実装
-
-5. **実装**
-   - コンポーネントを実装
-   - スキーマでバリデーション
-
-6. **検証**
-   ```bash
-   pnpm test
-   pnpm build
-   ```
-
-詳細は [開発フローガイド](./docs/DEVELOPMENT_FLOW.md) を参照してください。
-
-## 参考資料
-
-- [開発フローガイド](./docs/DEVELOPMENT_FLOW.md)
-- [仕様書テンプレート](./docs/specs/TEMPLATE.md)
-- [サンプル仕様書](./docs/specs/user-profile.md)
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Zod Documentation](https://zod.dev/)
-- [Vitest Documentation](https://vitest.dev/)
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 前提条件
+- Node.js 23.3.0（anyenv + nodenv で管理）
+- pnpm
