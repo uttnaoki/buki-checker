@@ -34,7 +34,7 @@ const ShareContent = () => {
             </Link>
             <div>
               <h1 className="text-xl font-bold text-gray-900">
-                {name}のスクラッチ
+                {name}のカード
               </h1>
               <p className="text-sm text-gray-600">
                 {isComplete

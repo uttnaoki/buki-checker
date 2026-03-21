@@ -4,19 +4,19 @@ import Image from 'next/image';
 import { WEAPONS } from '@/data/weapons';
 
 // グリッドの列数
-const GRID_COLS = 9;
+const GRID_COLS = 8;
+const GRID_ROWS = Math.ceil(WEAPONS.length / GRID_COLS);
+const TOTAL_CELLS = GRID_COLS * GRID_ROWS;
 
 // グリッドセルの種類
 type GridCell =
   | { type: 'weapon'; weapon: (typeof WEAPONS)[number] }
   | { type: 'empty' };
 
-// ブキを正方形グリッドに配置し、空きセルを中央に配置する
+// ブキをグリッドに配置し、空きセルを中央に配置する
 const createGridCells = (weapons: typeof WEAPONS): GridCell[] => {
   const totalWeapons = weapons.length;
-  const gridRows = GRID_COLS;
-  const totalCells = GRID_COLS * gridRows;
-  const emptyCells = totalCells - totalWeapons;
+  const emptyCells = TOTAL_CELLS - totalWeapons;
 
   if (emptyCells <= 0) {
     return weapons.map((weapon) => ({ type: 'weapon', weapon }));
@@ -42,13 +42,12 @@ const createGridCells = (weapons: typeof WEAPONS): GridCell[] => {
 
 const gridCells = createGridCells(WEAPONS);
 
-// チェック済みアイテムの透明度を計算（進捗率に応じて変化）
-const calcCheckedOpacity = (checkedCount: number, totalCount: number): number => {
-  const rate = checkedCount / totalCount;
-  if (rate <= 0.5) return 0.3;
-  if (rate <= 0.75) return 0.2;
-  return 0.1;
-}
+// インクしぶき画像（3パターン: 元・左右反転・上下反転）
+const INK_SPLAT_SRCS = [
+  '/images/ink-splat-1.png',
+  '/images/ink-splat-2.png',
+  '/images/ink-splat-3.png',
+];
 
 interface ScratchGridProps {
   checkedIds: Set<string>;
@@ -61,48 +60,56 @@ export const ScratchGrid = ({
 }: ScratchGridProps) => {
   const isChecked = (id: string) => checkedIds.has(id);
   const isComplete = checkedIds.size === WEAPONS.length;
-  const checkedOpacity = calcCheckedOpacity(checkedIds.size, WEAPONS.length);
 
   return (
-    <div className="relative aspect-square bg-gray-100 rounded-xl overflow-hidden shadow-lg">
-      {/* 完了画像 */}
-      <Image
-        src="/images/complete.jpg"
-        alt="コンプリート画像"
-        fill
-        className="object-cover"
-        priority
-      />
-
+    <div className="relative bg-gray-100 rounded-xl overflow-hidden shadow-lg">
       {/* ブキアイコングリッド */}
       <div
-        className="absolute inset-0 grid gap-0"
+        className="relative grid gap-0"
         style={{
           gridTemplateColumns: `repeat(${GRID_COLS}, 1fr)`,
-          gridTemplateRows: `repeat(${GRID_COLS}, 1fr)`,
         }}
       >
         {gridCells.map((cell, index) => {
           const isEmpty = cell.type === 'empty';
           const weapon = isEmpty ? null : cell.weapon;
-          const checked = isEmpty || (weapon && isChecked(weapon.id));
+          const checked = !isEmpty && weapon && isChecked(weapon.id);
 
           return (
             <div
               key={isEmpty ? `empty-${index}` : weapon!.id}
-              className="relative aspect-square transition-opacity duration-300"
-              style={{ opacity: checked ? checkedOpacity : 1 }}
+              className="relative aspect-square"
             >
-              <div className="absolute inset-0 bg-gray-800/90 m-[1px]">
-                {weapon && (
+              {isEmpty ? (
+                <div className="absolute inset-0 bg-gray-800/90 m-[1px] flex items-center justify-center">
                   <Image
-                    src={weapon.iconUrl || '/images/weapons/placeholder.png'}
-                    alt={weapon.name}
+                    src="/icons/golden-egg.png"
+                    alt="金イクラ"
                     fill
                     className="object-contain p-0.5"
                   />
-                )}
-              </div>
+                </div>
+              ) : (
+                <div className="absolute inset-0 bg-gray-800/90 m-[1px]">
+                  <Image
+                    src={weapon!.iconUrl || '/images/weapons/placeholder.png'}
+                    alt={weapon!.name}
+                    fill
+                    className="object-contain p-0.5"
+                  />
+                  {/* インクしぶきオーバーレイ */}
+                  {checked && (
+                    <div className="absolute inset-0 animate-ink-stamp pointer-events-none">
+                      <Image
+                        src={INK_SPLAT_SRCS[index % INK_SPLAT_SRCS.length]}
+                        alt=""
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           );
         })}

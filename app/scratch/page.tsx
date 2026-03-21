@@ -44,7 +44,7 @@ export default function ScratchPage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${name}のスクラッチ`,
+          title: `${name}のカード`,
           text: `${checkedCount}/${totalWeapons}種類のブキをチェックしました！`,
           url: shareUrl,
         });
@@ -93,7 +93,7 @@ export default function ScratchPage() {
         <div className="max-w-md mx-auto p-4 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold text-gray-900">
-              {name}のスクラッチ
+              {name}のカード
             </h1>
             <p className="text-sm text-gray-600 mt-1">
               {isComplete
