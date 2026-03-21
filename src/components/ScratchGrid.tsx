@@ -62,7 +62,7 @@ export const ScratchGrid = ({
   const isComplete = checkedIds.size === WEAPONS.length;
 
   return (
-    <div className="relative bg-gray-100 rounded-xl overflow-hidden shadow-lg">
+    <div className="relative bg-gray-100 overflow-hidden shadow-lg">
       {/* ブキアイコングリッド */}
       <div
         className="relative grid gap-0"
