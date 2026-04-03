@@ -7,8 +7,8 @@ import { useChangeHistoryStore } from '@/stores/changeHistoryStore';
 import { FloatingButton } from './FloatingButton';
 import { BOTTOM_NAV_HEIGHT } from './BottomNav';
 
-/** ボタン行の高さ: py-2(8px)*2 + ボタン40px = 56px */
-export const UNDO_REDO_HEIGHT = 56;
+/** ボタン行の高さ: py-2(8px)*2 + ボタン48px = 64px */
+export const UNDO_REDO_HEIGHT = 64;
 /** BottomNav + ボタン行の合計高さ(px) */
 export const UNDO_REDO_TOTAL_OFFSET = BOTTOM_NAV_HEIGHT + UNDO_REDO_HEIGHT;
 

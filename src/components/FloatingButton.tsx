@@ -17,10 +17,10 @@ export const FloatingButton = ({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="pointer-events-auto w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-300 shadow-md transition-colors disabled:opacity-30"
+      className="pointer-events-auto w-12 h-12 flex items-center justify-center rounded-full bg-white border border-gray-300 shadow-md transition-colors disabled:opacity-30"
       aria-label={label}
     >
-      <Icon className="w-5 h-5 text-gray-700" />
+      <Icon className="w-6 h-6 text-gray-700" />
     </button>
   );
 };
