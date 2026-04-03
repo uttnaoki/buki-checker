@@ -10,6 +10,9 @@ type NavItem = {
   icon: typeof CheckSquare;
 };
 
+/** BottomNavの高さ(px) */
+export const BOTTOM_NAV_HEIGHT = 68;
+
 const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'チェック', icon: CheckSquare },
   { href: '/result', label: 'リザルト', icon: Sparkles },

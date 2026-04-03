@@ -4,10 +4,12 @@ import { useCallback, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
+import { UndoRedoButtons, UNDO_REDO_TOTAL_OFFSET } from './UndoRedoButtons';
 import type { WeaponCategory as WeaponCategoryType } from '@/types/weapon.types';
 import { CATEGORY_LABELS } from '@/types/weapon.types';
 import { getWeaponsByCategory, WEAPON_BY_ID } from '@/data/weapons';
 import { useWeaponCheckStore } from '@/stores/weaponCheckStore';
+import { useChangeHistoryStore } from '@/stores/changeHistoryStore';
 import { WeaponItem } from './WeaponItem';
 import { CATEGORY_TAB_ORDER } from '@/data/weapons';
 
@@ -29,6 +31,22 @@ const CATEGORY_ICON_PATHS: Record<WeaponCategoryType, string> = {
 
 export const WeaponList = () => {
   const { toggleCheck, checkedIndices, hasHydrated } = useWeaponCheckStore();
+  const addRecord = useChangeHistoryStore((s) => s.addRecord);
+
+  const handleToggle = useCallback(
+    (weaponId: string) => {
+      const weapon = WEAPON_BY_ID.get(weaponId);
+      if (!weapon) return;
+      const wasChecked = checkedIndices.has(weapon.index);
+      toggleCheck(weaponId);
+      addRecord({
+        weaponId,
+        weaponName: weapon.name,
+        action: wasChecked ? 'uncheck' : 'check',
+      });
+    },
+    [toggleCheck, checkedIndices, addRecord]
+  );
 
   // checkedIndicesから直接チェック状態を取得
   const isChecked = useCallback(
@@ -184,14 +202,14 @@ export const WeaponList = () => {
       </Header>
 
       {/* 武器リスト */}
-      <main className="max-w-md mx-auto p-4 pb-28">
+      <main className="relative max-w-md mx-auto p-4" style={{ paddingBottom: UNDO_REDO_TOTAL_OFFSET + 16 }}>
         <div className="grid grid-cols-3 gap-2">
           {activeWeapons.map((weapon) => (
             <WeaponItem
               key={weapon.id}
               weapon={weapon}
               checked={isChecked(weapon.id)}
-              onToggle={toggleCheck}
+              onToggle={handleToggle}
             />
           ))}
         </div>
@@ -199,8 +217,10 @@ export const WeaponList = () => {
         {activeWeapons.length === 0 && (
           <div className="text-center text-gray-500 mt-8">ブキがありません</div>
         )}
+
       </main>
 
+      <UndoRedoButtons />
       <BottomNav />
     </div>
   );

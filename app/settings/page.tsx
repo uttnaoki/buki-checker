@@ -1,6 +1,7 @@
 'use client';
 
 import { useWeaponCheckStore } from '@/stores/weaponCheckStore';
+import { useChangeHistoryStore } from '@/stores/changeHistoryStore';
 import { BottomNav } from '@/components/BottomNav';
 import { WEAPONS } from '@/data/weapons';
 import { useRouter } from 'next/navigation';
@@ -8,6 +9,7 @@ import { useRouter } from 'next/navigation';
 export default function SettingsPage() {
   const router = useRouter();
   const { clearAll, checkAll, checkedIndices } = useWeaponCheckStore();
+  const clearHistory = useChangeHistoryStore((s) => s.clearHistory);
 
   const totalChecked = checkedIndices.size;
   const totalWeapons = WEAPONS.length;
@@ -20,6 +22,7 @@ export default function SettingsPage() {
 
     if (window.confirm('全てのチェックを解除しますか？')) {
       clearAll();
+      clearHistory();
       router.push('/');
     }
   };
