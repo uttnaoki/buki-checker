@@ -4,10 +4,10 @@ import { useState, useEffect, useMemo } from 'react';
 import { WEAPONS } from '@/data/weapons';
 import { useWeaponCheckStore } from '@/stores/weaponCheckStore';
 import { BottomNav } from '@/components/BottomNav';
-import { ScratchGrid } from '@/components/ScratchGrid';
+import { ResultGrid } from '@/components/ResultGrid';
 import { ProgressBar } from '@/components/ProgressBar';
 
-export default function ScratchPage() {
+export default function ResultPage() {
   const { hasHydrated, checkedIndices } = useWeaponCheckStore();
   const [showCompleteAnimation, setShowCompleteAnimation] = useState(false);
 
@@ -60,7 +60,7 @@ export default function ScratchPage() {
           label="達成度"
         />
 
-        <ScratchGrid
+        <ResultGrid
           checkedIds={checkedIds}
           showCompleteAnimation={showCompleteAnimation}
         />

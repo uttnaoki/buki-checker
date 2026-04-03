@@ -49,15 +49,15 @@ const INK_SPLAT_SRCS = [
   '/images/ink-splat-3.png',
 ];
 
-interface ScratchGridProps {
+interface ResultGridProps {
   checkedIds: Set<string>;
   showCompleteAnimation?: boolean;
 }
 
-export const ScratchGrid = ({
+export const ResultGrid = ({
   checkedIds,
   showCompleteAnimation = false,
-}: ScratchGridProps) => {
+}: ResultGridProps) => {
   const isChecked = (id: string) => checkedIds.has(id);
   const isComplete = checkedIds.size === WEAPONS.length;
 

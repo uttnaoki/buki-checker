@@ -18,8 +18,8 @@
 | パス | 内容 |
 |------|------|
 | `/` | ブキ一覧（カテゴリ別チェックリスト） |
-| `/scratch` | 自分のスクラッチカード表示 |
-| `/share?p=...&name=...` | 共有用スクラッチカード表示 |
+| `/result` | 自分のリザルト表示 |
+| `/share?p=...&name=...` | 共有用リザルト表示 |
 | `/settings` | 名前設定・全チェッククリア |
 
 ## 技術スタック
@@ -41,7 +41,7 @@ src/
 ├── components/               # UIコンポーネント
 │   ├── WeaponList.tsx        #   カテゴリ別ブキ一覧
 │   ├── WeaponItem.tsx        #   個別ブキアイテム（チェックボタン）
-│   ├── ScratchGrid.tsx       #   9x9スクラッチカードグリッド
+│   ├── ResultGrid.tsx        #   9x9リザルトグリッド
 │   ├── ProgressBar.tsx       #   進捗バー
 │   └── BottomNav.tsx         #   ボトムナビゲーション
 ├── data/weapons/             # ブキマスターデータ（カテゴリ別ファイル）

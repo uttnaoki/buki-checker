@@ -7,7 +7,7 @@ import { ArrowLeft } from 'lucide-react';
 import { WEAPONS } from '@/data/weapons';
 import { decodeProgress } from '@/utils/progressEncoder';
 import { DEFAULT_NAME } from '@/stores/settingsStore';
-import { ScratchGrid } from '@/components/ScratchGrid';
+import { ResultGrid } from '@/components/ResultGrid';
 import { ProgressBar } from '@/components/ProgressBar';
 
 const ShareContent = () => {
@@ -27,14 +27,14 @@ const ShareContent = () => {
         <div className="max-w-md mx-auto p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
-              href="/scratch"
+              href="/result"
               className="p-2 -ml-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
               <h1 className="text-xl font-bold text-gray-900">
-                {name}のカード
+                {name}のリザルト
               </h1>
               <p className="text-sm text-gray-600">
                 {isComplete
@@ -54,7 +54,7 @@ const ShareContent = () => {
           label="達成度"
         />
 
-        <ScratchGrid checkedIds={checkedIds} />
+        <ResultGrid checkedIds={checkedIds} />
 
         {/* 説明テキスト */}
         <p className="text-center text-sm text-gray-500 mt-4">

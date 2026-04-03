@@ -12,7 +12,7 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'チェック', icon: CheckSquare },
-  { href: '/scratch', label: 'カード', icon: Sparkles },
+  { href: '/result', label: 'リザルト', icon: Sparkles },
   { href: '/settings', label: '設定', icon: Settings },
 ];
 
