@@ -4,8 +4,8 @@ import { useState, useEffect, useMemo } from 'react';
 import { WEAPONS } from '@/data/weapons';
 import { useWeaponCheckStore } from '@/stores/weaponCheckStore';
 import { BottomNav } from '@/components/BottomNav';
+import { Header } from '@/components/Header';
 import { ResultGrid } from '@/components/ResultGrid';
-import { ProgressBar } from '@/components/ProgressBar';
 
 export default function ResultPage() {
   const { hasHydrated, checkedIndices } = useWeaponCheckStore();
@@ -52,14 +52,10 @@ export default function ResultPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Header checkedCount={checkedCount} totalCount={totalWeapons} />
+
       {/* メインコンテンツ */}
       <main className="max-w-md mx-auto p-4 pb-32">
-        <ProgressBar
-          checkedCount={checkedCount}
-          totalCount={totalWeapons}
-          label="達成度"
-        />
-
         <ResultGrid
           checkedIds={checkedIds}
           showCompleteAnimation={showCompleteAnimation}

@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { BottomNav } from './BottomNav';
+import { Header } from './Header';
 import type { WeaponCategory as WeaponCategoryType } from '@/types/weapon.types';
 import { CATEGORY_LABELS } from '@/types/weapon.types';
 import { getWeaponsByCategory, WEAPON_BY_ID } from '@/data/weapons';
@@ -130,44 +131,10 @@ export const WeaponList = () => {
     (sum, weapons) => sum + weapons.length,
     0
   );
-  const progressPercentage =
-    totalWeapons > 0 ? (totalChecked / totalWeapons) * 100 : 0;
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* ヘッダー */}
-      <header className="sticky top-0 z-10 bg-white shadow-sm">
-        <div className="max-w-md mx-auto p-4">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h1 className="text-xl font-bold text-gray-900 tracking-wide">
-                サーモンラン
-              </h1>
-              <p className="text-xs text-gray-600 tracking-wider">
-                ブキチェッカー
-              </p>
-            </div>
-            <div className="text-right">
-              <div className="text-2xl font-bold text-green-600">
-                {totalChecked}/{totalWeapons}
-              </div>
-              <div className="text-xs text-gray-500">支給済み</div>
-            </div>
-          </div>
-
-          {/* プログレスバー */}
-          <div className="mb-4">
-            <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div
-                className="bg-green-600 h-full transition-all duration-300 ease-out"
-                style={{ width: `${progressPercentage}%` }}
-              />
-            </div>
-            <div className="text-xs text-gray-500 text-right mt-1">
-              {progressPercentage.toFixed(1)}% COMPLETED
-            </div>
-          </div>
-
+      <Header checkedCount={totalChecked} totalCount={totalWeapons}>
           {/* カテゴリタブ */}
           <div className="overflow-x-auto -mx-4 px-4">
             <div className="flex gap-2 min-w-max pr-4">
@@ -214,8 +181,7 @@ export const WeaponList = () => {
               })}
             </div>
           </div>
-        </div>
-      </header>
+      </Header>
 
       {/* 武器リスト */}
       <main className="max-w-md mx-auto p-4 pb-28">
